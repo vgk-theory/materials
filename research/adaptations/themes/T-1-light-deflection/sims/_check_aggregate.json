@@ -3,66 +3,596 @@
   "constants": {
     "c_m_s": 299792458.0,
     "GM_sun_m3_s2": 1.3271244e+20,
-    "R_sun_m": 695700000.0
+    "R_sun_m": 695700000.0,
+    "AU_m": 149597870700.0
   },
   "criteria": {
     "K1_sigma": 3.0,
     "K2_sigma": 5.0,
-    "free_parameters": 0
+    "fitted_parameters_in_this_calculation": "0; 1 — только в контрольных строках «control: corpuscle k_v = k» (k по OBS-3; OBS-3 в их проверки не входит)",
+    "verdict_order": "REJECTED > QUESTIONABLE > INCOMPLETE > PASS",
+    "note": "сумма коэффициентов Ag-4 + Ag-5 взята у моделей-доноров, сверенных с теми же фактами: у A-1 коэффициенты следуют из уравнений поля и проверены этими опытами, у A-2 лагранжиан подобран по совпадению с измерением; PASS агрегата по К-1 — сверка задним числом, не независимая проверка"
   },
   "theta_full_arcsec": 1.7512,
   "theta_half_arcsec": 0.8756,
+  "U_sun_surface": 2.123e-06,
+  "U_1AU": 9.871e-09,
   "facts": {
+    "OBS-1 Собрал 1919": {
+      "type": "direction",
+      "ratio": 1.13065951,
+      "sigma": 0.101593505,
+      "source": "OBS-1 R-1: 1,98″, вероятная ошибка 0,12″"
+    },
+    "OBS-1 Принсипи 1919": {
+      "type": "direction",
+      "ratio": 0.919374654,
+      "sigma": 0.253983762,
+      "source": "OBS-1 R-1: 1,61″, вероятная ошибка 0,30″"
+    },
+    "OBS-1 затмение 2017": {
+      "type": "direction",
+      "ratio": 1.00046236,
+      "sigma": 0.0300138707,
+      "source": "OBS-1 R-5: 1,752″, погрешность 3 % (принята за стандартную)"
+    },
     "OBS-2 R-1": {
+      "type": "timing",
       "ratio": 0.999915,
       "sigma": 0.000225,
-      "z_full": -0.377777778,
-      "z_half": 2221.84444
+      "source": "OBS-2 R-1: gamma = 0,99983 ± 0,00045"
+    },
+    "OBS-2 R-2": {
+      "type": "timing",
+      "ratio": 0.9999,
+      "sigma": 0.00015,
+      "source": "OBS-2 R-2: gamma = 0,9998 ± 0,0003 (68 %)"
     },
     "OBS-2 R-4": {
+      "type": "timing",
       "ratio": 0.99996,
       "sigma": 6e-05,
-      "z_full": -0.666666667,
-      "z_half": 8332.66667
+      "source": "OBS-2 R-4: gamma = 0,99992 ± 0,00012"
     },
-    "OBS-3": {
+    "OBS-3 R-1": {
+      "type": "direction",
       "ratio": 0.9985,
       "sigma": 0.0015,
-      "z_full": -1.0,
-      "z_half": 332.333333
+      "source": "OBS-3 R-1: gamma = 0,997 ± 0,003"
     },
-    "OBS-4": {
+    "OBS-4 R-1 Cassini": {
+      "type": "timing",
       "ratio": 1.0000105,
       "sigma": 1.15e-05,
-      "z_full": 0.913043478,
-      "z_half": 43479.1739
+      "source": "OBS-4 R-1: gamma - 1 = (2,1 ± 2,3)e-5"
+    },
+    "OBS-4 R-3 Viking": {
+      "type": "timing",
+      "ratio": 1.0,
+      "sigma": 0.001,
+      "source": "OBS-4 R-3: gamma = 1,000 ± 0,002 (удвоенная формальная сигма, с систематикой; принята за стандартную)"
     },
     "OBS-10": {
+      "type": "direction",
       "ratio": 0.985,
       "sigma": 0.045,
-      "z_full": -0.333333333,
-      "z_half": 10.7777778
-    },
-    "OBS-1 Собрал": {
-      "arcsec": 1.98,
-      "sigma_arcsec": 0.177909563,
-      "z_full": 1.28610105,
-      "z_half": 6.20767552
-    },
-    "OBS-1 Принсипи": {
-      "arcsec": 1.61,
-      "sigma_arcsec": 0.444773907,
-      "z_full": -0.317442915,
-      "z_half": 1.65118688
+      "source": "OBS-10 R-1: gamma = 0,97 ± 0,09 (68 %)"
     }
   },
-  "K1_aggregate": {
-    "max_abs_z": 1.286,
-    "verdict": "PASS"
+  "excluded": {
+    "OBS-1 Собрал, астрограф 0,93″": "отброшен авторами в первичной публикации (R-1, стр. 331) по систематике масштаба (стр. 309, 312); при включении исход зависит от модели масштаба: по пластинкам — REJECTED, по рефракции и аберрации — PASS; z всех обработок — astrograph_sensitivity",
+    "OBS-11": "закон Ag-6 принят в обработке целиком, без свободного множителя; выход — распределение источника"
   },
-  "K2_half_deflection": {
-    "max_abs_z": 43479.2,
-    "verdict": "REJECTED"
+  "checks": {
+    "aggregate Ag-6": {
+      "facts": {
+        "OBS-1 Собрал 1919": {
+          "prediction": 1.0,
+          "z": 1.2861,
+          "result": "PASS"
+        },
+        "OBS-1 Принсипи 1919": {
+          "prediction": 1.0,
+          "z": -0.317443,
+          "result": "PASS"
+        },
+        "OBS-1 затмение 2017": {
+          "prediction": 1.0,
+          "z": 0.0154048,
+          "result": "PASS"
+        },
+        "OBS-2 R-1": {
+          "prediction": 1.0,
+          "z": -0.377778,
+          "result": "PASS"
+        },
+        "OBS-2 R-2": {
+          "prediction": 1.0,
+          "z": -0.666667,
+          "result": "PASS"
+        },
+        "OBS-2 R-4": {
+          "prediction": 1.0,
+          "z": -0.666667,
+          "result": "PASS"
+        },
+        "OBS-3 R-1": {
+          "prediction": 1.0,
+          "z": -1.0,
+          "result": "PASS"
+        },
+        "OBS-4 R-1 Cassini": {
+          "prediction": 1.0,
+          "z": 0.913043,
+          "result": "PASS"
+        },
+        "OBS-4 R-3 Viking": {
+          "prediction": 1.0,
+          "z": 0.0,
+          "result": "PASS"
+        },
+        "OBS-10": {
+          "prediction": 1.0,
+          "z": -0.333333,
+          "result": "UNDETERMINED",
+          "reason": "не выполнена посылка о расстояниях: расстояния — из красных смещений при космологии Planck (OBS-10 R-1); ньютонова динамика звёзд — выполнена (стр. 40, как для OBS-2); разбиение массы на звёзды, гало и чёрную дыру — свободное, γ от него не зависит (R-1)"
+        }
+      },
+      "max_abs_z_determined": 1.2861,
+      "facts_over_K2": [],
+      "incomplete_types": [],
+      "verdict": "PASS"
+    },
+    "clocks 1+2U, measures unchanged": {
+      "facts": {
+        "OBS-1 Собрал 1919": {
+          "prediction": 1.0,
+          "z": 1.2861,
+          "result": "PASS"
+        },
+        "OBS-1 Принсипи 1919": {
+          "prediction": 1.0,
+          "z": -0.317443,
+          "result": "PASS"
+        },
+        "OBS-1 затмение 2017": {
+          "prediction": 1.0,
+          "z": 0.0154048,
+          "result": "PASS"
+        },
+        "OBS-2 R-1": {
+          "prediction": 1.0,
+          "z": -0.377778,
+          "result": "PASS"
+        },
+        "OBS-2 R-2": {
+          "prediction": 1.0,
+          "z": -0.666667,
+          "result": "PASS"
+        },
+        "OBS-2 R-4": {
+          "prediction": 1.0,
+          "z": -0.666667,
+          "result": "PASS"
+        },
+        "OBS-3 R-1": {
+          "prediction": 1.0,
+          "z": -1.0,
+          "result": "PASS"
+        },
+        "OBS-4 R-1 Cassini": {
+          "prediction": 1.0,
+          "z": 0.913043,
+          "result": "PASS"
+        },
+        "OBS-4 R-3 Viking": {
+          "prediction": 1.0,
+          "z": 0.0,
+          "result": "PASS"
+        },
+        "OBS-10": {
+          "prediction": 1.0,
+          "z": -0.333333,
+          "result": "UNDETERMINED",
+          "reason": "не выполнена посылка о расстояниях: расстояния — из красных смещений при космологии Planck (OBS-10 R-1); ньютонова динамика звёзд — выполнена (стр. 40, как для OBS-2); разбиение массы на звёзды, гало и чёрную дыру — свободное, γ от него не зависит (R-1)"
+        }
+      },
+      "max_abs_z_determined": 1.2861,
+      "facts_over_K2": [],
+      "incomplete_types": [],
+      "verdict": "PASS"
+    },
+    "reading (a): no action on light": {
+      "facts": {
+        "OBS-1 Собрал 1919": {
+          "prediction": 0.0,
+          "z": 11.1292,
+          "result": "REJECTED"
+        },
+        "OBS-1 Принсипи 1919": {
+          "prediction": 0.0,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "посылка обработки не выполнена: число поправлено за рефракцию в атмосфере по формулам (R-1 § 33; R-5 § 2.6); закона прохождения света через вещество в формулировке нет (особое правило 3 (iii))"
+        },
+        "OBS-1 затмение 2017": {
+          "prediction": 0.0,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "посылка обработки не выполнена: число поправлено за рефракцию в атмосфере по формулам (R-1 § 33; R-5 § 2.6); закона прохождения света через вещество в формулировке нет (особое правило 3 (iii))"
+        },
+        "OBS-2 R-1": {
+          "prediction": null,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "в прочтении (а) нет закона распространения (скорости) света"
+        },
+        "OBS-2 R-2": {
+          "prediction": null,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "в прочтении (а) нет закона распространения (скорости) света"
+        },
+        "OBS-2 R-4": {
+          "prediction": null,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "в прочтении (а) нет закона распространения (скорости) света"
+        },
+        "OBS-3 R-1": {
+          "prediction": 0.0,
+          "z": 665.667,
+          "result": "REJECTED"
+        },
+        "OBS-4 R-1 Cassini": {
+          "prediction": null,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "в прочтении (а) нет закона распространения (скорости) света"
+        },
+        "OBS-4 R-3 Viking": {
+          "prediction": null,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "в прочтении (а) нет закона распространения (скорости) света"
+        },
+        "OBS-10": {
+          "prediction": 0.0,
+          "z": 21.8889,
+          "result": "UNDETERMINED",
+          "reason": "не выполнена посылка о расстояниях: расстояния — из красных смещений при космологии Planck (OBS-10 R-1); ньютонова динамика звёзд — выполнена (стр. 40, как для OBS-2); разбиение массы на звёзды, гало и чёрную дыру — свободное, γ от него не зависит (R-1)"
+        }
+      },
+      "max_abs_z_determined": 665.667,
+      "facts_over_K2": [
+        "OBS-1 Собрал 1919",
+        "OBS-3 R-1"
+      ],
+      "incomplete_types": [
+        "direction",
+        "timing"
+      ],
+      "verdict": "REJECTED"
+    },
+    "wave n = 1 + U": {
+      "facts": {
+        "OBS-1 Собрал 1919": {
+          "prediction": 0.5,
+          "z": 6.20768,
+          "result": "REJECTED"
+        },
+        "OBS-1 Принсипи 1919": {
+          "prediction": 0.5,
+          "z": 1.65119,
+          "result": "PASS"
+        },
+        "OBS-1 затмение 2017": {
+          "prediction": 0.5,
+          "z": 16.6744,
+          "result": "REJECTED"
+        },
+        "OBS-2 R-1": {
+          "prediction": 0.5,
+          "z": 2221.84,
+          "result": "REJECTED"
+        },
+        "OBS-2 R-2": {
+          "prediction": 0.5,
+          "z": 3332.67,
+          "result": "REJECTED"
+        },
+        "OBS-2 R-4": {
+          "prediction": 0.5,
+          "z": 8332.67,
+          "result": "REJECTED"
+        },
+        "OBS-3 R-1": {
+          "prediction": 0.5,
+          "z": 332.333,
+          "result": "REJECTED"
+        },
+        "OBS-4 R-1 Cassini": {
+          "prediction": 0.5,
+          "z": 43479.2,
+          "result": "REJECTED"
+        },
+        "OBS-4 R-3 Viking": {
+          "prediction": 0.5,
+          "z": 500.0,
+          "result": "REJECTED"
+        },
+        "OBS-10": {
+          "prediction": 0.5,
+          "z": 10.7778,
+          "result": "UNDETERMINED",
+          "reason": "не выполнена посылка о расстояниях: расстояния — из красных смещений при космологии Planck (OBS-10 R-1); ньютонова динамика звёзд — выполнена (стр. 40, как для OBS-2); разбиение массы на звёзды, гало и чёрную дыру — свободное, γ от него не зависит (R-1)"
+        }
+      },
+      "max_abs_z_determined": 43479.2,
+      "facts_over_K2": [
+        "OBS-1 Собрал 1919",
+        "OBS-1 затмение 2017",
+        "OBS-2 R-1",
+        "OBS-2 R-2",
+        "OBS-2 R-4",
+        "OBS-3 R-1",
+        "OBS-4 R-1 Cassini",
+        "OBS-4 R-3 Viking"
+      ],
+      "incomplete_types": [],
+      "verdict": "REJECTED"
+    },
+    "corpuscle k_v = 1": {
+      "facts": {
+        "OBS-1 Собрал 1919": {
+          "prediction": 0.5,
+          "z": 6.20768,
+          "result": "REJECTED"
+        },
+        "OBS-1 Принсипи 1919": {
+          "prediction": 0.5,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "посылка обработки не выполнена: число поправлено за рефракцию в атмосфере по формулам (R-1 § 33; R-5 § 2.6); закона прохождения света через вещество в формулировке нет (особое правило 3 (iii))"
+        },
+        "OBS-1 затмение 2017": {
+          "prediction": 0.5,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "посылка обработки не выполнена: число поправлено за рефракцию в атмосфере по формулам (R-1 § 33; R-5 § 2.6); закона прохождения света через вещество в формулировке нет (особое правило 3 (iii))"
+        },
+        "OBS-2 R-1": {
+          "prediction": -0.5,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "посылка обработки не выполнена: факт поправлен за корону по закону дисперсии волны в плазме (A-5 E-4), в формулировке закона прохождения через плазму нет"
+        },
+        "OBS-2 R-2": {
+          "prediction": -0.5,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "посылка обработки не выполнена: факт поправлен за корону по закону дисперсии волны в плазме (A-5 E-4), в формулировке закона прохождения через плазму нет"
+        },
+        "OBS-2 R-4": {
+          "prediction": -0.5,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "посылка обработки не выполнена: факт поправлен за корону по закону дисперсии волны в плазме (A-5 E-4), в формулировке закона прохождения через плазму нет"
+        },
+        "OBS-3 R-1": {
+          "prediction": 0.5,
+          "z": 332.333,
+          "result": "REJECTED"
+        },
+        "OBS-4 R-1 Cassini": {
+          "prediction": -0.5,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "посылка обработки не выполнена: факт поправлен за корону по закону дисперсии волны в плазме (A-5 E-4), в формулировке закона прохождения через плазму нет"
+        },
+        "OBS-4 R-3 Viking": {
+          "prediction": -0.5,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "посылка обработки не выполнена: факт поправлен за корону по закону дисперсии волны в плазме (A-5 E-4), в формулировке закона прохождения через плазму нет"
+        },
+        "OBS-10": {
+          "prediction": 0.5,
+          "z": 10.7778,
+          "result": "UNDETERMINED",
+          "reason": "не выполнена посылка о расстояниях: расстояния — из красных смещений при космологии Planck (OBS-10 R-1); ньютонова динамика звёзд — выполнена (стр. 40, как для OBS-2); разбиение массы на звёзды, гало и чёрную дыру — свободное, γ от него не зависит (R-1)"
+        }
+      },
+      "max_abs_z_determined": 332.333,
+      "facts_over_K2": [
+        "OBS-1 Собрал 1919",
+        "OBS-3 R-1"
+      ],
+      "incomplete_types": [
+        "direction",
+        "timing"
+      ],
+      "verdict": "REJECTED"
+    },
+    "control: corpuscle k_v = k (k from OBS-3)": {
+      "facts": {
+        "OBS-1 Собрал 1919": {
+          "prediction": 0.9985,
+          "z": 1.30072,
+          "result": "PASS"
+        },
+        "OBS-1 Принсипи 1919": {
+          "prediction": 0.9985,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "посылка обработки не выполнена: число поправлено за рефракцию в атмосфере по формулам (R-1 § 33; R-5 § 2.6); закона прохождения света через вещество в формулировке нет (особое правило 3 (iii))"
+        },
+        "OBS-1 затмение 2017": {
+          "prediction": 0.9985,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "посылка обработки не выполнена: число поправлено за рефракцию в атмосфере по формулам (R-1 § 33; R-5 § 2.6); закона прохождения света через вещество в формулировке нет (особое правило 3 (iii))"
+        },
+        "OBS-2 R-1": {
+          "prediction": -0.9985,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "посылка обработки не выполнена: факт поправлен за корону по закону дисперсии волны в плазме (A-5 E-4), в формулировке закона прохождения через плазму нет"
+        },
+        "OBS-2 R-2": {
+          "prediction": -0.9985,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "посылка обработки не выполнена: факт поправлен за корону по закону дисперсии волны в плазме (A-5 E-4), в формулировке закона прохождения через плазму нет"
+        },
+        "OBS-2 R-4": {
+          "prediction": -0.9985,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "посылка обработки не выполнена: факт поправлен за корону по закону дисперсии волны в плазме (A-5 E-4), в формулировке закона прохождения через плазму нет"
+        },
+        "OBS-3 R-1": {
+          "prediction": 0.9985,
+          "z": null,
+          "result": "USED_FOR_FIT",
+          "reason": "по этому факту подобран параметр строки; проверкой не служит"
+        },
+        "OBS-4 R-1 Cassini": {
+          "prediction": -0.9985,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "посылка обработки не выполнена: факт поправлен за корону по закону дисперсии волны в плазме (A-5 E-4), в формулировке закона прохождения через плазму нет"
+        },
+        "OBS-4 R-3 Viking": {
+          "prediction": -0.9985,
+          "z": null,
+          "result": "INCOMPLETE",
+          "reason": "посылка обработки не выполнена: факт поправлен за корону по закону дисперсии волны в плазме (A-5 E-4), в формулировке закона прохождения через плазму нет"
+        },
+        "OBS-10": {
+          "prediction": 0.9985,
+          "z": -0.299833,
+          "result": "UNDETERMINED",
+          "reason": "не выполнена посылка о расстояниях: расстояния — из красных смещений при космологии Planck (OBS-10 R-1); ньютонова динамика звёзд — выполнена (стр. 40, как для OBS-2); разбиение массы на звёзды, гало и чёрную дыру — свободное, γ от него не зависит (R-1)"
+        }
+      },
+      "max_abs_z_determined": 1.30072,
+      "facts_over_K2": [],
+      "incomplete_types": [
+        "direction",
+        "timing"
+      ],
+      "verdict": "INCOMPLETE"
+    }
   },
-  "note": "OBS-11 в проверку не входит: карта массы построена по самому закону Ag-6."
+  "sensitivity_not_in_maxima": {
+    "OBS-3 R-1, погрешность × 2,6 (OBS-3 R-2)": {
+      "aggregate Ag-6": -0.384615,
+      "clocks 1+2U, measures unchanged": -0.384615,
+      "reading (a): no action on light": 256.026,
+      "wave n = 1 + U": 127.821,
+      "corpuscle k_v = 1": 127.821
+    }
+  },
+  "astrograph_sensitivity": {
+    "scale_models": {
+      "plate_scale_per_plate (R-1 p.311-312 with e_i from table IX)": {
+        "value_arcsec": 0.9781,
+        "standard_error_arcsec": 0.1275,
+        "z": {
+          "aggregate Ag-6 (= A-1, A-2)": -6.064,
+          "half angle (wave n = 1 + U; corpuscle — INCOMPLETE, rule 3 (iii))": 0.804
+        },
+        "published_value_arcsec": 0.93
+      },
+      "refraction_aberration_scale (R-1 p.312; = 1.52 in R-1)": {
+        "value_arcsec": 1.505,
+        "standard_error_arcsec": 0.1192,
+        "z": {
+          "aggregate Ag-6 (= A-1, A-2)": -2.063,
+          "half angle (wave n = 1 + U; corpuscle — INCOMPLETE, rule 3 (iii))": 5.28
+        },
+        "published_value_arcsec": 1.52
+      },
+      "table_IX_per_plate_solution (R-1 p.310, plate 7 once; = 0.86 in R-1)": {
+        "value_arcsec": 0.9106,
+        "standard_error_arcsec": 0.1053,
+        "z": {
+          "aggregate Ag-6 (= A-1, A-2)": -7.984,
+          "half angle (wave n = 1 + U; corpuscle — INCOMPLETE, rule 3 (iii))": 0.3324
+        }
+      },
+      "note": "R-1 модели масштаба не выбирает (стр. 309: «it is difficult to say whether this caused a real change of scale … or merely blurred the images»). 0,99″ (стр. 312, наименьшие квадраты по каждой пластинке) — разброс в R-1 не приведён («considerable range»), z не считается"
+    },
+    "R-1_p312_least_squares_0.99": {
+      "value_arcsec": 0.99,
+      "z": null
+    },
+    "Eddington_letter_pe_below_0.10_for_0.93": {
+      "aggregate Ag-6 (= A-1, A-2)": -5.539,
+      "half angle (wave n = 1 + U; corpuscle — INCOMPLETE, rule 3 (iii))": 0.367
+    },
+    "R-2_Harvey_1979": {
+      "astrograph": {
+        "value_arcsec": 1.55,
+        "standard_error_arcsec": 0.34,
+        "z": {
+          "aggregate Ag-6 (= A-1, A-2)": -0.5917,
+          "half angle (wave n = 1 + U; corpuscle — INCOMPLETE, rule 3 (iii))": 1.984
+        }
+      },
+      "4-inch": {
+        "value_arcsec": 1.9,
+        "standard_error_arcsec": 0.11,
+        "z": {
+          "aggregate Ag-6 (= A-1, A-2)": 1.353,
+          "half angle (wave n = 1 + U; corpuscle — INCOMPLETE, rule 3 (iii))": 9.313
+        }
+      },
+      "combined": {
+        "value_arcsec": 1.87,
+        "standard_error_arcsec": 0.13,
+        "z": {
+          "aggregate Ag-6 (= A-1, A-2)": 0.9139,
+          "half angle (wave n = 1 + U; corpuscle — INCOMPLETE, rule 3 (iii))": 7.649
+        }
+      }
+    },
+    "R-7_Everitt_1980_attributed_error": {
+      "value_arcsec": 0.93,
+      "error_arcsec": 0.05,
+      "z_if_standard": {
+        "aggregate Ag-6 (= A-1, A-2)": -16.42,
+        "half angle (wave n = 1 + U; corpuscle — INCOMPLETE, rule 3 (iii))": 1.088
+      },
+      "z_if_probable": {
+        "aggregate Ag-6 (= A-1, A-2)": -11.08,
+        "half angle (wave n = 1 + U; corpuscle — INCOMPLETE, rule 3 (iii))": 0.7339
+      }
+    },
+    "note": "агрегат: PASS при особом правиле 4 (ii) (астрограф отброшен авторами, правило объявлено после чисел); при включении исход зависит от модели масштаба, которую R-1 не выбирает: масштаб по пластинкам — REJECTED, по рефракции и аберрации — PASS. Так же для A-1, A-2 и любой формулировки с полным углом. Ошибка — по разбросу пластинок. Строка 4-дюймового инструмента R-2 — переобработка пластинок, уже входящих в перечень, в максимумы не входит"
+  },
+  "particle_conditional": {
+    "premises": [
+      "связь: время прихода любого узора на сигнале = время пролёта частиц",
+      "частица в плазме короны получает ту же добавку, что вычтена поправкой по волновой модели (в формулировке не задано)"
+    ],
+    "z": {
+      "corpuscle k_v = 1": {
+        "OBS-2 R-1": 6666.3,
+        "OBS-2 R-2": 9999.3,
+        "OBS-2 R-4": 24999.0,
+        "OBS-4 R-1 Cassini": 130440.0,
+        "OBS-4 R-3 Viking": 1500.0
+      },
+      "control: corpuscle k_v = k (k from OBS-3)": {
+        "OBS-2 R-1": 1317.5,
+        "OBS-2 R-2": 1325.7,
+        "OBS-2 R-4": 1331.2,
+        "OBS-4 R-1 Cassini": 1332.3,
+        "OBS-4 R-3 Viking": 1108.6
+      }
+    },
+    "note": "без второй посылки знак расхождения не установлен: у фазовых наблюдаемых (несущая Cassini, фазовые задержки) вклад плазмы того же знака, что добавка частицы"
+  }
 }
