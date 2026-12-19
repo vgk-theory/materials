@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Затенение внешней напряжённости: одно и два тела</title>
+<link rel="stylesheet" href="../../shared/style.css">
+<style>
+/* Фон, текст, линии и акцент — из общего style.css; здесь только цвета схемы. */
+:root{--panel:var(--deep);--mute:var(--dim);--ext:#9a9fa8;--react:#6fa2ff;--a:#ff8a4c;--b:#3fd0a4;--full:#d5d8dd;--weak:#c58cf5;--sum:#ffffff}
+.ctl{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:230px 1fr;gap:10px;align-items:center}
+.row>label,.row>span.lab{color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button,.tog{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:7px;padding:4px 10px;cursor:pointer}
+.seg button[aria-pressed=true],.tog[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--night)}
+.sl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sl input{flex:1 1 160px;min-width:120px;accent-color:var(--accent)}
+.sl output{font-variant-numeric:tabular-nums;min-width:150px}
+[hidden]{display:none!important}
+@media (max-width:600px){.row{grid-template-columns:1fr;gap:4px}}
+#cv{display:block;width:100%;height:clamp(430px,80vw,620px);margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+#cap{margin:10px 2px 0;min-height:4.3em}
+#cap b{font-weight:650}
+#cap .sc{color:var(--mute);font-size:13px}
+#leg{list-style:none;margin:10px 0 0;padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:13px}
+#leg li{display:flex;align-items:center;gap:7px}
+#leg i{display:inline-block;width:26px;height:0;border-top:3px solid var(--ext);flex:none}
+#leg i.dash{border-top-style:dashed;border-top-width:2px}
+#leg i.thin{border-top-width:1.5px}
+#leg i.blob{width:14px;height:14px;border:2px solid;border-radius:50%}
+#leg i.dot{width:6px;height:6px;border:0;border-radius:50%;background:var(--ext);margin:0 10px}
+#leg i.cone{width:22px;height:14px;border:0;opacity:.35}
+</style>
+</head>
+<body>
+<main>
+<p class="breadcrumbs"><a href="../../../index.html">Главная</a> / <a href="../../index.html">Анимации</a> / Затенение внешней напряжённости</p>
+<h1>Затенение внешней напряжённости: одно и два тела</h1>
+<p class="muted">Внешняя напряжённость, «внутреннее воздействие» реакций и взаимное затенение тел.</p>
+
+<section class="ctl" aria-label="Управление">
+  <div class="row"><span class="lab">Режим</span>
+    <div class="seg" data-key="mode"><button data-v="one">Одно тело</button><button data-v="two">Два тела</button></div></div>
+  <div class="row" id="rowRb"><label for="rb">Радиус тела B</label>
+    <div class="sl"><input id="rb" type="range" min="0.5" max="4" step="0.1" value="2"><output id="rbOut"></output></div></div>
+  <div class="row" id="rowD"><label for="dist">Расстояние между центрами</label>
+    <div class="sl"><input id="dist" type="range" min="4" max="16" step="0.1" value="8"><output id="dOut"></output></div></div>
+  <div class="row"><span class="lab">Векторы на поверхности</span>
+    <div class="seg" data-key="vec"><button data-v="comp">Составляющие</button><button data-v="res">Результирующие</button></div></div>
+  <div class="row"><span class="lab">Воздействие тела за его поверхностью</span>
+    <div class="seg" data-key="field"><button data-v="none">Нет</button><button data-v="r1">1/r</button><button data-v="r2">1/r²</button><button data-v="r3">1/r³</button></div></div>
+  <div class="row"><span class="lab">Внутреннее воздействие тела</span>
+    <div class="seg" data-key="hog"><button data-v="vol">В каждой точке</button><button data-v="ctr">Из центра</button></div></div>
+  <div class="row"><span class="lab">Встречные силовые линии</span>
+    <div><button class="tog" id="linesBtn" aria-pressed="true">Показаны</button></div></div>
+</section>
+
+<canvas id="cv" role="img" aria-label="Схема сил, действующих на тела"></canvas>
+<p id="cap" aria-live="polite"></p>
+
+<ul id="leg" aria-label="Легенда">
+  <li id="lgA"><i class="blob" style="border-color:var(--a)"></i>тело A</li>
+  <li id="lgB"><i class="blob" style="border-color:var(--b)"></i>тело B</li>
+  <li id="lgExt"><i style="border-color:var(--ext)"></i>внешняя напряжённость (внутрь)</li>
+  <li id="lgReact"><i style="border-color:var(--react)"></i>реакция тела (наружу)</li>
+  <li id="lgMiss"><i class="dash" style="border-color:var(--ext)"></i>недостающая часть внешней</li>
+  <li id="lgExc"><i style="border-color:var(--ext)"></i>избыток с дальней стороны</li>
+  <li id="lgDot"><i class="dot"></i>всё уравновешено</li>
+  <li id="lgFA"><i style="border-color:var(--a)"></i>воздействие тела A</li>
+  <li id="lgFB"><i style="border-color:var(--b)"></i>воздействие тела B</li>
+  <li id="lgCA"><i class="cone" style="background:var(--a)"></i>телесный угол тела A (конус из центра B)</li>
+  <li id="lgCB"><i class="cone" style="background:var(--b)"></i>телесный угол тела B (конус из центра A)</li>
+  <li id="lgFull"><i style="border-color:var(--full)"></i>встречная линия до тела</li>
+  <li id="lgWeak"><i class="thin" style="border-color:var(--weak)"></i>она же после тела, ослабленная</li>
+  <li id="lgSum"><i style="border-color:var(--sum)"></i>сумма всех векторов</li>
+</ul>
+</main>
+<script src="../../shared/site.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
