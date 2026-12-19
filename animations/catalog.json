@@ -13,6 +13,16 @@
     "topics": [
       "Космология"
     ],
+    "title": "Затенение внешней напряжённости: одно и два тела",
+    "path": "cosmology/external-tension-shadowing",
+    "interactive": true,
+    "gifs": [],
+    "preview": null
+  },
+  {
+    "topics": [
+      "Космология"
+    ],
     "title": "Орбита спутника",
     "path": "cosmology/satellite-orbit",
     "interactive": true,
